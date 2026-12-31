@@ -72,3 +72,39 @@ Planning a trip typically requires juggling multiple disconnected tools: a map o
    ```bash
    git clone <your-repository-url>
    cd vaygo
+## Responsive Behaviour
+
+Vaygo is intentionally engineered for **small smartphones (base)** and **desktop (`lg:` / `1024px+`)** viewports:
+
+- **Small Smartphones (Base Layout):**
+  - **Floating Bottom Dock:** Replaces the desktop top navigation pills with a fixed, thumb-friendly 5-tab bottom dock (`Home`, `Explore`, `Plan`, `Saved`, `Settings`).
+  - **Stacked Single-Column Cards:** The hero spotlight, weather panel, budget command card, itinerary timeline, and currency converter stack vertically for comfortable scrolling.
+  - **Horizontally Scrollable Forecast:** The 7-day weather forecast converts into a horizontal scroll strip (`overflow-x-auto`) so cards remain readable without cramping.
+  - **Viewport-Fitted Modals:** Activity and Trip modals constrain height to `max-h-[90vh]` with internal scrolling and full-width tap targets.
+  - **Text Wrapping:** Long city names, activity titles, and locations wrap cleanly (`break-words`) without causing horizontal page overflow.
+
+- **Desktop (`lg:` Layout):**
+  - **Floating Pill Navbar:** Displays the brand logo, segmented navigation pills, compact quick-search bar, active destination badge, refresh button, and theme toggle in a single sticky top bar.
+  - **Asymmetric Bento Grid:** Arranges the dashboard into a 12-column grid—Destination Hero (7/5 split), Weather & Active Trip/Budget (7/5 split), and Itinerary Timeline alongside a sticky Currency Converter (8/4 split).
+  - **7-Column Forecast Grid:** Expands the 7-day forecast into an even 7-column grid with no horizontal scrollbar.
+
+---
+
+## Known Limitations
+
+- **Browser-Local Persistence Only:** Saved trips, itineraries, and favourites are stored in `LocalStorage` and do not sync across different browsers or devices.
+- **No Automatic Budget Conversion on City Switch:** Switching destinations updates the displayed currency code (e.g., `USD` → `JPY`), but existing numeric activity costs are not automatically converted using historical exchange rates.
+- **Currency Coverage:** Countries whose local currency is not supported by the Frankfurter API default to `USD` for budget tracking and conversion.
+- **Internet Required for Remote Data:** Geocoding, weather forecasts, and live exchange rates require an active internet connection; there is no offline API caching.
+- **Single-Destination Trips:** Each saved trip currently tracks one primary destination rather than a multi-city route.
+
+---
+
+## Future Improvements
+
+- **Destination Comparison View:** Side-by-side comparison of two cities (current weather, 7-day summary, timezone, local time, and currency) fetched concurrently with `Promise.all()`.
+- **Export & Print Support:** One-click JSON export for backing up trips and a print-friendly CSS layout for exporting itineraries as PDFs.
+- **Drag-and-Drop Itinerary Ordering:** Allow users to drag activities between time slots or dates with automatic conflict re-checking.
+- **Interactive Map Integration:** Embed a lightweight map (e.g., Leaflet + OpenStreetMap) to plot the selected destination and itinerary locations.
+- **Multi-Destination Trips:** Support adding multiple cities with separate date ranges and weather blocks inside a single saved trip.
+- **Weather-Based Packing & Activity Suggestions:** Automatically recommend indoor/outdoor adjustments based on the 7-day rain probability and temperature range.
