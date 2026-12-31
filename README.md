@@ -74,16 +74,16 @@ Planning a trip typically requires juggling multiple disconnected tools: a map o
    cd vaygo
 ## Responsive Behaviour
 
-Vaygo is intentionally engineered for **small smartphones (base)** and **desktop (`lg:` / `1024px+`)** viewports:
+Vaygo is intentionally engineered for **smartphones** and **desktop** viewports:
 
-- **Small Smartphones (Base Layout):**
+- **Smartphones :**
   - **Floating Bottom Dock:** Replaces the desktop top navigation pills with a fixed, thumb-friendly 5-tab bottom dock (`Home`, `Explore`, `Plan`, `Saved`, `Settings`).
   - **Stacked Single-Column Cards:** The hero spotlight, weather panel, budget command card, itinerary timeline, and currency converter stack vertically for comfortable scrolling.
   - **Horizontally Scrollable Forecast:** The 7-day weather forecast converts into a horizontal scroll strip (`overflow-x-auto`) so cards remain readable without cramping.
   - **Viewport-Fitted Modals:** Activity and Trip modals constrain height to `max-h-[90vh]` with internal scrolling and full-width tap targets.
   - **Text Wrapping:** Long city names, activity titles, and locations wrap cleanly (`break-words`) without causing horizontal page overflow.
 
-- **Desktop (`lg:` Layout):**
+- **Desktop :**
   - **Floating Pill Navbar:** Displays the brand logo, segmented navigation pills, compact quick-search bar, active destination badge, refresh button, and theme toggle in a single sticky top bar.
   - **Asymmetric Bento Grid:** Arranges the dashboard into a 12-column grid—Destination Hero (7/5 split), Weather & Active Trip/Budget (7/5 split), and Itinerary Timeline alongside a sticky Currency Converter (8/4 split).
   - **7-Column Forecast Grid:** Expands the 7-day forecast into an even 7-column grid with no horizontal scrollbar.
@@ -108,3 +108,15 @@ Vaygo is intentionally engineered for **small smartphones (base)** and **desktop
 - **Interactive Map Integration:** Embed a lightweight map (e.g., Leaflet + OpenStreetMap) to plot the selected destination and itinerary locations.
 - **Multi-Destination Trips:** Support adding multiple cities with separate date ranges and weather blocks inside a single saved trip.
 - **Weather-Based Packing & Activity Suggestions:** Automatically recommend indoor/outdoor adjustments based on the 7-day rain probability and temperature range.
+
+---
+
+## Credits and Resources
+
+* **AI Assistance:** AI tools were used during development to help refine JavaScript architecture, optimize asynchronous request handling (`AbortController` and debouncing), improve Tailwind CSS layout structure, and polish documentation and code comments.
+* **Data & APIs:**
+  * [Open-Meteo](https://open-meteo.com/) for free, open-access geocoding and weather forecast data.
+  * [Frankfurter](https://www.frankfurter.dev/) for open-source foreign exchange rate data.
+* **Styling & Documentation:**
+  * [Tailwind CSS](https://tailwindcss.com/) for utility-first styling and dark mode support.
+  * [MDN Web Docs](https://developer.mozilla.org/) for Web APIs (`Fetch API`, `Intl.DateTimeFormat`, `Intl.NumberFormat`, and `LocalStorage`) reference.
